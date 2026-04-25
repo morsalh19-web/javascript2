@@ -1,0 +1,59 @@
+body{
+    background-color: white;
+    color: black;
+    transition: all 1s ease;
+}
+.dark{
+    background-color: black;
+    color: white;
+}
+.switch{
+    position: relative;
+    width: 100px;
+    height: 30px;
+    display: inline-block;
+}
+.switch input{
+    display: none;
+}
+.slider{
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    width: 70px;
+    background-color: bisque;
+    border-radius: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 8px;
+    box-sizing: border-box;
+    transition: 0.4s;
+}
+.slider::after{
+    content: "";
+    position: absolute;
+    background-color: aliceblue;
+    width: 22px;
+    height: 22px;
+    border-radius: 100%;
+    z-index: 2;
+}
+.icon{
+    opacity: 0.5;
+    transition: 0.5s;
+}
+input:checked + .slider{
+    background-color: rgb(9, 9, 146);
+}
+input:checked + .slider::after{
+    transform: translateX(33px);
+}
+input:checked + .slider .moon{
+    opacity: 1;
+}
+input:not(:checked) + .slider .sun{
+    opacity: 1;
+}
